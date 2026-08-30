@@ -71,12 +71,15 @@ export default function Home() {
     if (viewState === 'mapping' || viewState === 'loading') {
       setViewState('upload');
       setIsSidebarCollapsed(false);
+    } else if (questionPaperFile || answerSheetFile) {
+      setQuestionPaperFile(null);
+      setAnswerSheetFile(null);
     }
   };
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-white text-slate-900 font-sans">
-      {/* Left Sidebar */}
+      {/* Left Sidebar (Desktop Only) */}
       <Sidebar
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
@@ -84,16 +87,16 @@ export default function Home() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#fafafa]">
-        {/* Top Header */}
+      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#f0f2f5] md:bg-[#fafafa]">
+        {/* Top Header (Includes floating taskbar on mobile matching UI states) */}
         <Header
-          showBack={viewState !== 'upload'}
+          showBack={viewState !== 'upload' || !!questionPaperFile || !!answerSheetFile}
           onBack={handleBack}
           title="Exams"
         />
 
-        {/* Dynamic Views */}
-        <main className="flex-1 flex flex-col overflow-hidden relative">
+        {/* Dynamic Views (Scrollable if viewport is smaller, fits nicely without scroll on standard screens) */}
+        <main className="flex-1 flex flex-col min-h-0 overflow-y-auto relative">
           {viewState === 'upload' && (
             <UploadView
               questionPaperFile={questionPaperFile}

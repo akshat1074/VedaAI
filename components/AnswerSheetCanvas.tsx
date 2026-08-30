@@ -58,7 +58,7 @@ export const AnswerSheetCanvas: React.FC<AnswerSheetCanvasProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full overflow-auto bg-[#3a3b3c]/20 flex justify-center p-4 md:p-6"
+      className="relative w-full h-full overflow-auto bg-[#3a3b3c]/20 flex justify-center p-2 sm:p-4 md:p-6"
     >
       <div
         style={{
